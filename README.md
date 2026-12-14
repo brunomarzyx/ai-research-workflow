@@ -6,11 +6,23 @@ How I use AI for markets research and recruiting. I'm a second-year Economics & 
 
 | Folder | What it is |
 |---|---|
-| `skills/v2/` | Seven Claude skills I wrote: `research-note`, `markets-note`, `stock-pitch`, `recruiting-pack`, `network-outreach`, `the-council`, `model-router` |
+| `skills/v2/` | Eight Claude skills I wrote: `research-note`, `markets-note`, `stock-pitch`, `recruiting-pack`, `network-outreach`, `the-council`, `model-router`, `humanize` |
+| `tools/humanize-eval/` | A pattern counter for checking whether a draft reads like me, with a first measurement |
 | `agents/max-finance-agents/` | A Claude plugin with seven worker subagents (data puller, fact-checker, PDF summariser, vault updater, web researcher, red team, editor) |
 | `agents/ROUTING.md` | Which model does which job, and why |
 | `prompts/` | My Claude preferences and the same setup ported to ChatGPT |
 | `iteration/usage-log.md` | Where I measure whether the routing actually saves tokens |
+
+## Recently built
+
+| Build | What it does | Where |
+|---|---|---|
+| Routing refresh (Nov 2026) | Re-based the model table on list prices: Haiku is about 1/20 of Sonnet, Opus 2x, Fable 5x. Haiku takes every mechanical step, Fable is kept for council verdicts and hard theses. | `agents/ROUTING.md` here has the older table; the refreshed one is in my private vault |
+| Council | Five advisors, a blind cross-review, then a chairman verdict, run on a decision or thesis before I act on it. | `skills/v2/the-council` |
+| Vault graph (11 Dec 2026) | Built a graph of my Obsidian vault with graphify, at no model cost: 6,031 nodes and 8,462 edges. Skills query it before opening three or more notes. | Private vault |
+| Gemini bridge (2 Dec 2026) | A small wrapper, `gem`, that calls Gemini headless from the terminal on my Google sign-in, with no API key. Claude orchestrates; Gemini does bulk reading and a second-opinion red team. Each job is a packet checked against a written standard, and if Gemini fails, Claude says so and does the job. | Script and packets are in my private vault |
+| Prompt benchmark | A 48-check, 12-category benchmark for long agent prompts. Two fresh graders score a prompt they did not write; the release bar is a 4 or 5 in every category, with at most two rounds. | Skill and benchmark are in my private setup |
+| Humaniser upgrade (14 Dec 2026) | Merged rules from three MIT-licensed open-source rule sets into `humanize`, then measured before and after on five of my own emails and five Claude drafts. Small sample, not a detector. | `skills/v2/humanize`, `tools/humanize-eval/` |
 
 ## How it works
 
