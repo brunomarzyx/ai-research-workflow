@@ -22,7 +22,7 @@ How I use AI for markets research and recruiting. I'm a second-year Economics & 
 |---|---|
 | Research and markets | `research-note`, `markets-note`, `stock-pitch`, `second-order-effects`, `deep-order-effects`, `predictive-history`, `x-explainer-visuals` |
 | Testing ideas before risking money | `the-council`, `edge-backtest`, `quant-edge-lab` |
-| Recruiting and outreach | `recruiting-pack`, `network-outreach`, `my-writing-style`, `humanize` |
+| Recruiting and outreach | `recruiting-pack`, `network-outreach`, `networking-crm`, `my-writing-style`, `humanize` |
 | Running the system | `orchestrator`, `prompt-improver`, `model-router` |
 | Everything else | `revise-module` (exam revision guides), `blind-analyst` (cold-read review of a website), `small-business-site-build` |
 
