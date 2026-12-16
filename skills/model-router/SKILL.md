@@ -1,5 +1,5 @@
 ---
-name: model-router
+name: "model-router"
 description: "Picks the right model, effort and workers for a task before work starts, using Max's routing table, and says in one line if the current chat is on the wrong model. Use at the start of any multi-step task (note, pitch, application, outreach batch, vault cleanup, data pull, PDF digest) and whenever Max asks which model to use, how to route a task, or how to cut token use. Do NOT use for one-line questions."
 ---
 
@@ -11,6 +11,9 @@ description: "Picks the right model, effort and workers for a task before work s
 
 ## Key fact
 A skill can't switch the chat model. Max picks the chat model; agent files fix the worker models. Workers run in Cowork and Claude Code only. In plain chat, do worker steps inline and briefly.
+
+## Fable rule (15 Dec 2026, replaces the 13 Nov override)
+Fable is limited. Use it only as an orchestrator where needed, or for a judgement call Max asks for. Otherwise use the table below as written: Opus leads orchestrating chats and fact-checks, and Sonnet and Haiku take the worker rows. Use Opus instead of Sonnet for a chat likely to need redoing.
 
 ## Routing table
 | Task | Chat model · effort | Workers (model · effort) | Max output | Checked by |
@@ -44,4 +47,4 @@ A skill can't switch the chat model. Max picks the chat model; agent files fix t
 Stable instructions first, variable input last. Same brief template every time. Batch Project doc and vault edits at the end of a task (a doc edit busts the cache for every chat in the Project).
 
 ## Output
-One line before the work: `Route: <chat model · effort> | workers: <list> | check: <checker>`. Add `Switch to <model> for this` only if the current chat model is wrong.
+One line before the work: `Route: <chat model · effort> | workers: <list> | check: <checker>`. Add `Switch to <model> for this` only if the current chat is on a model the table does not pick for this task.

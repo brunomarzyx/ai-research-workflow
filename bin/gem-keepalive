@@ -1,0 +1,12 @@
+#!/bin/zsh
+# gem-keepalive: daily check that the Gemini bridge is still signed in. Refreshes the cached sign-in by making one
+# harmless call (list models) and warns with a macOS notification if Google has signed it out.
+AGY="/Applications/Gemini.app/Contents/Helpers/agy"
+LOG="$HOME/Library/Logs/gem-keepalive.log"
+OUT=$("$AGY" models 2>&1)
+if echo "$OUT" | grep -q "gemini-4"; then
+  echo "$(date '+%Y-%m-%d %H:%M') OK signed in" >> "$LOG"
+else
+  echo "$(date '+%Y-%m-%d %H:%M') SIGNED OUT: $(echo "$OUT" | tail -1)" >> "$LOG"
+  osascript -e 'display notification "Gemini bridge is signed out. Open Terminal, run agy, sign in with Google." with title "Gemini bridge"' 2>/dev/null
+fi

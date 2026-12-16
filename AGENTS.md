@@ -8,7 +8,7 @@ This repo is Max Brenner's research and recruiting system. `agents/ROUTING.md` i
   - Mid model: research with sources, red-teaming, editing.
   - Strongest reasoning model: theses, valuation, critiques, cover letters, final verdicts.
   If the task doesn't match the model you're on, say so in one line, then continue.
-- Minimum context: read only the files the task needs. The task skills are in `skills/v2/<name>/SKILL.md`; read the one that fits and follow it, including its "Done when".
+- Minimum context: read only the files the task needs. The task skills are in `skills/<name>/SKILL.md`; read the one that fits and follow it, including its "Done when".
 - Treat the `agents/max-finance-agents/agents/*.md` files as role descriptions. If you can't spawn subagents, do those steps yourself, briefly.
 
 ## Hard rules (reasons in brackets)

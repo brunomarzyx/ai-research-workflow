@@ -1,0 +1,16 @@
+#!/bin/zsh
+# gem: call Gemini (Antigravity CLI) from the terminal with the vault as workspace.
+# Usage: gem "prompt"            answer only, no file changes (plan mode), answer on stdout
+#        gem -w "prompt"         may edit files (accept-edits); approved writes only
+#        GEM_MODEL=gemini-4-neon-high gem "prompt"
+# Runs on the Google sign-in cached by `agy`; no API key. If it says "authentication required", run `agy` once in Terminal.
+# Every call gets the headless preamble + STANDARD.md (tested 2 Dec 2026: without it, plan mode stops to ask for plan approval).
+AGY="/Applications/Gemini.app/Contents/Helpers/agy"
+VAULT="$HOME/Documents/Second Brain"
+MODE="plan"
+BASE="This is a single headless run: nobody can reply, answer questions or approve a plan. Never write an implementation plan and never ask for confirmation; do the task now and output only the final answer. Never run shell commands (they are blocked); for the web use your built-in web search and URL-reading tools. First read ai-research-workflow/handoffs/STANDARD.md and follow it. "
+PRE="${BASE}Do not create or edit any file. "
+# -w: headless mode auto-denies shell commands, so force the file edit tool and append-only
+if [[ "$1" == "-w" ]]; then MODE="accept-edits"; shift; PRE="${BASE}Use your file edit tool only, never a shell command. Append only: never delete or rewrite an existing line. Touch only the file(s) named. "; fi
+cd "$VAULT" || exit 1
+exec "$AGY" --print "$PRE$*" --mode "$MODE" --model "${GEM_MODEL:-gemini-4-neon-high}" --print-timeout "${GEM_TIMEOUT:-300s}"

@@ -40,7 +40,7 @@ Hook = one specific, true fact from the page read. Never claim Max read their re
 - Overseas with visa barrier: call only, "I'm UK-based, so this isn't a job request."
 
 ## 3. Email standard (60–100 words before sign-off)
-`Dear Mr X,` or `Dear [Firm] team,` (+ "Could you pass this to whoever runs X?") → hook (1–2 sentences) → proof, 2 lines max, matched to the reader (second-year Econ & Finance at Loughborough; own-account trading in crude, indices and FX since 2022; BGC sales trading; BofA Merrill equities; Jefferies MENA equities week in the DIFC, lead with it for Gulf firms; Hormuz and French debt notes only when the hook is research) → one ask → Kind regards, / Max Brenner / 07734 695507 / linkedin.com/in/max-brenner-2646a5333.
+`Dear Mr X,` or `Dear [Firm] team,` (+ "Could you pass this to whoever runs X?") → hook (1–2 sentences) → proof, 2 lines max, matched to the reader (second-year Econ & Finance at Loughborough; own-account trading in crude, indices and FX since 2022; BGC sales trading; BofA Merrill equities; Jefferies MENA equities week in the DIFC, lead with it for Gulf firms; Hormuz and French debt notes only when the hook is research) → one ask → Kind regards, / Max Brenner / [phone] / linkedin.com/in/max-brenner-2646a5333.
 Subject: `Internship enquiry: [area] (Loughborough student)` or `15 minutes on [area]? (Loughborough student)`.
 No em dashes, no "I hope this finds you well", no "passionate".
 

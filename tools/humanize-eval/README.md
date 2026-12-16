@@ -10,7 +10,7 @@ It prints a markdown table, one row per file plus a mean row. Standard library o
 
 ## First measurement (14 Dec 2026)
 
-Five outreach and admin drafts written by Claude, five emails I wrote myself, then the same five Claude drafts rewritten with the updated `skills/v2/humanize/SKILL.md`. Every number, code and ask in the drafts is unchanged (checked by script for digits and codes, and by reading for the rest).
+Five outreach and admin drafts written by Claude, five emails I wrote myself, then the same five Claude drafts rewritten with the updated `skills/humanize/SKILL.md`. Every number, code and ask in the drafts is unchanged (checked by script for digits and codes, and by reading for the rest).
 
 | Measure | My own emails | Claude drafts, before | Claude drafts, after |
 |---|---|---|---|
