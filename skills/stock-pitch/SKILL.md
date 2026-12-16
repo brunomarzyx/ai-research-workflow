@@ -1,5 +1,5 @@
 ---
-name: stock-pitch
+name: "stock-pitch"
 description: "Builds an LSMF/LFCS-style equity stock pitch end to end: screen, thesis and variant view, catalysts, DCF plus comps, risks, slide outline and Q&A drill. Use whenever the user mentions a stock pitch, long idea, a ticker plus pitch, target price, upside, valuing a single company, a stock competition, or LSMF/LFCS, even if he doesn't say pitch. Do NOT use for macro, rates, FX, commodity or sector views (research-note or markets-note) or applications (recruiting-pack)."
 ---
 

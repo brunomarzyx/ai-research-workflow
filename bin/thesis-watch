@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""thesis-watch: check live-thesis triggers and append one dated line per trigger.
+
+Usage: thesis-watch [--dry]      (--dry prints the lines, writes nothing)
+Config: ai-research-workflow/thesis-watch.json
+Output: 30 Resources/Thesis Watch/YYYY-MM-DD.md (append only)
+Gemini (via bin/gem, read-only) returns the level, source and as-of date; this script applies the threshold.
+"""
+import json, os, re, subprocess, sys, datetime as dt
+
+VAULT = os.path.expanduser("~/Documents/Second Brain")
+REPO = os.path.join(VAULT, "ai-research-workflow")
+CFG = os.path.join(REPO, "thesis-watch.json")
+GEM = os.path.join(REPO, "bin", "gem")
+OUTDIR = os.path.join(VAULT, "30 Resources", "Thesis Watch")
+OPS = {">": lambda a, b: a > b, ">=": lambda a, b: a >= b, "<": lambda a, b: a < b, "<=": lambda a, b: a <= b}
+
+
+def ask_gemini(triggers, today):
+    lines = "\n".join(f'- id "{t["id"]}": {t["ask"]}' for t in triggers)
+    prompt = (
+        f"Today is {today}. Use web search to find the latest published value of each item below. "
+        "Use a primary or major source (Bank of England, ONS, ICE, Reuters, Bloomberg, FT, Investing.com, MarketWatch, CNBC). "
+        "Do not estimate: if you cannot find a value, use null.\n"
+        f"{lines}\n"
+        "Output ONLY a JSON array, no prose, no code fence. One object per id: "
+        '{"id": "...", "value": number or null, "as_of": "YYYY-MM-DD", "source": "publisher name", "url": "https://..."}'
+    )
+    try:
+        r = subprocess.run([GEM, prompt], capture_output=True, text=True, timeout=420)
+    except subprocess.TimeoutExpired:
+        return None, "gem timed out"
+    out = r.stdout
+    m = re.search(r"\[.*\]", out, re.S)
+    if r.returncode != 0 or not m:
+        return None, f"gem failed (rc={r.returncode}): {(r.stderr or out).strip()[:200]}"
+    try:
+        return {d["id"]: d for d in json.loads(m.group(0))}, None
+    except Exception as e:
+        return None, f"bad JSON from gem: {e}"
+
+
+def check_local(log):
+    p = log["path"]
+    if not os.path.exists(p):
+        return f"- {log['name']}: ERROR file missing"
+    mtime = dt.datetime.fromtimestamp(os.path.getmtime(p)).strftime("%Y-%m-%d %H:%M")
+    txt = open(p, encoding="utf-8", errors="ignore").read()
+    if p.endswith(".csv"):
+        rows = [r for r in txt.splitlines()[1:] if r.strip()]
+        last = rows[-1].split(",")[0] if rows else "none"
+        sig = [r for r in rows if r.split(",")[0] == last and ",none," not in r]
+        status = "SIGNAL" if sig else "no signal"
+        return f"- {log['name']}: latest batch {last}, {status} ({len(sig)} rows) | file updated {mtime}"
+    rows = [l for l in txt.splitlines() if l.startswith("| 20")]
+    status = f"SIGNAL rows: {len(rows)}, latest {rows[-1].split('|')[1].strip()}" if rows else "no signal rows logged"
+    return f"- {log['name']}: {status} | file updated {mtime}"
+
+
+def main():
+    dry = "--dry" in sys.argv
+    cfg = json.load(open(CFG))
+    now = dt.datetime.now()
+    today = now.strftime("%Y-%m-%d")
+    out = [f"\n## Run {now.strftime('%H:%M')}"]
+    for note in cfg["notes"]:
+        out.append(f"### {note['name']}")
+        live = [t for t in note["triggers"] if t.get("not_before", "0000") <= today]
+        got, err = ask_gemini(live, today) if live else ({}, None)
+        for t in note["triggers"]:
+            rule = f"{t['op']} {t['threshold']}{t['unit']}"
+            if t not in live:
+                out.append(f"- {t['id']}: PENDING until {t['not_before']} (trigger {rule})")
+                continue
+            d = (got or {}).get(t["id"])
+            if err or not d or d.get("value") is None:
+                out.append(f"- {t['id']}: ERROR {err or 'no value found'} (trigger {rule})")
+                continue
+            hit = OPS[t["op"]](float(d["value"]), t["threshold"])
+            out.append(f"- {t['id']}: {d['value']}{t['unit']} as of {d.get('as_of','?')} | {d.get('source','?')} {d.get('url','')} | "
+                       f"{'TRIPPED' if hit else 'OK'} (trigger {rule})")
+    out.append("### LQDF forward logs (local)")
+    out += [check_local(l) for l in cfg.get("local_logs", [])]
+    text = "\n".join(out) + "\n"
+    if dry:
+        print(text); return
+    os.makedirs(OUTDIR, exist_ok=True)
+    path = os.path.join(OUTDIR, f"{today}.md")
+    new = not os.path.exists(path)
+    with open(path, "a", encoding="utf-8") as f:
+        if new:
+            f.write(f"---\nupdated: {today}\n---\n# Thesis Watch {today}\nLevels fetched by Gemini (bin/gem); threshold applied by bin/thesis-watch. Spot-check TRIPPED lines before acting.\n")
+        f.write(text)
+    print(text); print(f"appended to {path}")
+
+
+if __name__ == "__main__":
+    main()

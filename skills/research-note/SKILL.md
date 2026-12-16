@@ -1,6 +1,6 @@
 ---
-name: research-note
-description: "Writes a 2-page macro or markets research note in Max's house style for interviews and LinkedIn: call, why now, transmission, pricing vs view, scenarios, what would change my mind. Use for a market view, macro note, central bank, rates, FX, commodity or index outlook, data-release reaction or cross-asset idea, even if he just says what's your view on. Do NOT use for a full desk note with trades table and ledger updates (markets-note), a single company (stock-pitch) or applications (recruiting-pack)."
+name: "research-note"
+description: "Write a 2-page macro or markets research note for S&T interviewers, desk heads or LinkedIn: a clear call, priced vs our view, what would change my mind. Use markets-note instead for a trade-ready thesis or a critique of someone else's research."
 ---
 
 # Research Note v2
@@ -41,10 +41,12 @@ Quick take: skip 5–8. Plain chat (no subagents): do 2, 3 and 7 yourself, brief
 Then: 30-second verbal version and a 1-line X/LinkedIn hook.
 
 ## Hard rules
-- Every number from a source found this session or labelled "estimate". Reason: interviewers check, and one wrong level sinks the note.
+- Every number carries its source link, date and the figure as displayed, from a source found this session, or is labelled "estimate". Never bend a number to fit the call; a missing figure is reported as missing. Reason: interviewers check, and one wrong level sinks the note.
 - No buy/sell calls on single stocks, no personal positions. Reason: compliance-safe for LinkedIn and bank applications.
 - Short sentences, no hype, no AI-sounding filler (humanize pass).
 - Frameworks (deal-then-break, oil→rates migration, structural fear vs cyclical data) only where they genuinely fit.
 
 ## Save
-vault-updater: add a row to `20 Areas/Research Library.md` (note, date, file) and set `updated:`.
+Nothing is sent or posted. Save the draft to a file after step 4 so a fresh chat can resume from it. If the vault is unreachable, say so and give the Library row in chat.
+Final reply: the call in one line, the note's path, open flags.
+vault-updater: append a row (never overwrite) to `20 Areas/Research Library.md` (note, date, file) and set `updated:`.

@@ -1,6 +1,6 @@
 ---
-name: markets-note
-description: "Writes or critiques a full desk-style markets note (commodities, rates/macro, equities/sector) as a Claude Doc with trades table, key figures and testable calls, then updates Notes Log, My Theses, Frameworks and the factor-bucket check. Use for an original thesis with trades (Mode A) or a critique of a broker note or X post (Mode B). Do NOT use for a short 2-page interview/LinkedIn note (research-note) or a single-company pitch (stock-pitch)."
+name: "markets-note"
+description: "Write Max's own markets thesis as a trade-ready note (Mode A) or critique someone else's research (Mode B), then update the project ledger. Use when the output is a view with trades or a verdict on a supplied document; use research-note for a 2-page LinkedIn or interview note."
 ---
 
 # Markets Note v2
@@ -9,7 +9,7 @@ Start the reply with `Using: markets-note`.
 
 **Outcome:** a note a desk head could trade from (Mode A) or a verdict on someone else's research that finds what they got wrong (Mode B), with the project ledger kept current.
 
-**Done when:** every section of the chosen mode is filled, the key figures table has a source and date per row, fact-checker shows no open ⚠️/❌, and the four ledger steps in "After the note" are done.
+**Done when:** every section of the chosen mode is filled, the key figures table has a source and date per row, fact-checker shows no open ⚠️/❌, and the four ledger steps in "After the note" are done. A "no trade" or "Skip" verdict is a valid finish.
 
 ## Mode
 A = Max's own thesis. B = critique. A supplied document or post means B; otherwise A.
@@ -35,6 +35,7 @@ Project docs `claude/Notes Log.md`, `claude/My Theses.md`, `claude/Frameworks.md
 - Label "my calculation" and "my judgement". Conflicting sources: show both with their basis, never average.
 - A weak number goes under "Do not quote", never rounded into a confident one.
 - Never state a current level from memory.
+- If a ledger doc cannot be read, say so and continue from the chat; never guess its contents.
 
 ## Mode A structure (Claude Doc)
 1. Title = the argument. 2. Bottom line (+ trades in one line). 3. What changed (updates only: prior claim | status | verdict). 4. Where things stand (dated bullets by driver). 5. The distinctions doing the work (named frameworks). 6. What the market is mispricing. 7. Scenarios (triggers, dates, ranges; odds = judgement). 8. Trades table (trade, entry + date, rationale, dated catalysts, risk, invalidation; prefer RV/curve/convexity if the outright is late). 9. Equity angle (valuation as a range; negative read-across). 10. Cross-lens. 11. What would change my mind (strongest counter + answer + triggers). 12. Key figures table (Figure | Latest | Date | Source | Verified?). 13. Safe to quote / Do not quote. 14. 2–4 testable calls with check-by dates. 15. Sources.
@@ -49,6 +50,7 @@ Verdict (Agree / Partly / Disagree / Skip; skip hype fast) → their thesis + ta
 **Cross-lens (always):** transmission chain shock → input → inflation → policy → curve → credit → FX → sectors, marking breaks; who bears the risk (rates, credit, liquidity); what survives a reversal; cleaner asset-class expression.
 
 ## After the note (one batch, in order)
+Send nothing outside the session. Edit only the note and the three ledger docs: read each before writing, add rows, never delete or reorder existing ones. Save the draft to a file before the ledger batch so a fresh chat can resume from it.
 1. Notes Log: one row (date, account, topic, thesis, verdict + weak spots + doc, testable call, check-by).
 2. My Theses: new numbered thesis or amendment (view, for, against, what would change my mind, links).
 3. Frameworks: only a genuinely new reusable structure, with a one-line example.

@@ -7,7 +7,7 @@ Paste the two boxes from `../chatgpt-custom-instructions.md`.
 
 ## 2. A ChatGPT Project for this work
 - Instructions: paste `project-instructions.md` (next to this file).
-- Files: upload `AGENTS.md`, `agents/ROUTING.md` and the `skills/v2/*/SKILL.md` files I use there (research-note, stock-pitch, recruiting-pack, markets-note, the-council). Skip network-outreach; it depends on my Gmail connector in Claude.
+- Files: upload `AGENTS.md`, `agents/ROUTING.md` and the `skills/*/SKILL.md` files I use there (research-note, stock-pitch, recruiting-pack, markets-note, the-council). Skip network-outreach; it depends on my Gmail connector in Claude.
 
 ## 3. GitHub (optional, keeps it in sync)
 If GitHub is connected in ChatGPT, point it at `brunomarzyx/ai-research-workflow` and ask it to read `AGENTS.md` first. Codex reads `AGENTS.md` automatically when working in the repo. Uploaded Project files don't update themselves; re-upload after I change a skill, or rely on the GitHub link.
