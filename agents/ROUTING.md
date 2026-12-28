@@ -1,10 +1,10 @@
 ---
-updated: 2026-12-02
+updated: 2026-12-28
 ---
 # How my routing works
 
-## Fable override (13 Nov 2026)
-My Fable usage resets, so Fable is the model for everything. Read every Haiku, Sonnet or Opus entry below as Fable, for the chat and for workers (Agent tool `model: fable`). Effort levels, output caps and checkers stay as written. The only wrong chat model is one that is not Fable. The agent files in this folder still pin their old models until they are edited.
+## Current rule (28 Dec 2026, replaces the 13 Nov Fable override)
+Opus 5.6 at medium effort leads. Use Fable only when I name it. Go up one model or effort step only after a named failure, and say so.
 
 **Goal:** every task runs on the cheapest model that does it well. Quality first, then token cost, then speed.
 
@@ -18,7 +18,7 @@ Subagents run in Cowork and Claude Code, not plain chat. In plain chat the skill
 ## Roles
 | Role | Model | Does | Never does |
 |---|---|---|---|
-| Orchestrator | Opus 5.5 (Fable 5.1 only for council verdicts, hard theses, system design) | plans, judges, writes the final piece in one voice, decides | fetching, formatting, bulk reading, vault/Mac tidying |
+| Orchestrator | Opus 5.6 · medium (Fable only when I name it) | plans, judges, writes the final piece in one voice, decides | fetching, formatting, bulk reading, vault/Mac tidying |
 | Researcher / red-team / editor | Sonnet | web research, adversarial review, humanize and trim | final calls, the thesis |
 | Fetch / verify / summarise / file | Haiku | data pulls, fact-checks, PDF digests, vault edits | analysis, opinions |
 
@@ -29,21 +29,21 @@ Subagents run in Cowork and Claude Code, not plain chat. In plain chat the skill
 | "gm" morning brief read-out | Haiku | none | 5 lines | none |
 | Generate the morning brief (scheduled) | Sonnet | web-researcher only if a gap | 1 page | none |
 | Quick market take (<300 words) | Sonnet | none, ≤3 searches | 300 words | sourced or "estimate" |
-| Research note (LinkedIn / interview) | Opus · high | web-researcher S·med ×≤2, fin-data-puller H·low | 2 pages | red-team S·high, fact-checker H·med |
-| Markets note (desk note + ledger) | Opus · high | same as above, pdf-summariser H·low for broker notes | Claude Doc | red-team, fact-checker |
+| Research note (LinkedIn / interview) | Opus · med | web-researcher S·med ×≤2, fin-data-puller H·low | 2 pages | red-team S·high, fact-checker H·med |
+| Markets note (desk note + ledger) | Opus · med | same as above, pdf-summariser H·low for broker notes | Claude Doc | red-team, fact-checker |
 | Stock screen (3 names) | Sonnet · med | none | 9 lines | Max |
-| Full stock pitch | Opus · high | fin-data-puller H·low, model-builder, red-team S·high | deck outline + model | fact-checker H·med, script maths |
+| Full stock pitch | Opus · med | fin-data-puller H·low, model-builder, red-team S·high | deck outline + model | fact-checker H·med, script maths |
 | Cover letter / application answer | Opus · med | web-researcher S·med once per firm (cached brief) | 1 page | LFIS checklist, Max |
 | CV tweaks | Sonnet · med | none | 5 lines | Max |
 | Interview / HireVue prep | Sonnet · med (Opus for superdays) | none (uses Firm Brief) | ≤60s per answer | Max out loud |
 | Outreach batch | Sonnet · med | web-researcher S·med ×2 for targets | 60–100 words/email | script word count + source URL |
 | Follow-ups / reply drafts | Haiku | none | 50 words | Max |
-| Council (quick) | Opus · high | none | 1 screen | Chairman |
-| Council (full) | Opus · high (Chairman only) | 5 advisors S·med, 2 at a time | 8 bullets each | cross-review |
+| Council (quick) | Opus · med | none | 1 screen | Chairman |
+| Council (full) | Opus · med (Chairman only) | 5 advisors S·med, 2 at a time | 8 bullets each | cross-review |
 | Long PDF / filing / broker note | any | pdf-summariser H·low | 400 words + page refs | fact-checker if numbers get quoted |
 | Vault upkeep (dates, Inbox, rows) | Haiku | vault-updater H·low | diff summary | Max approves deletes |
 | Data pull | any | fin-data-puller H·low | table | fact-checker on final draft only |
-| System / skill design | Opus · high | none | as needed | Max |
+| System / skill design | Opus · med | none | as needed | Max |
 
 ## Model economics (list prices per MTok in/out, platform.claude.com/docs/en/about-claude/pricing, 2 Nov 2026)
 | Model | Price | Ratio vs Sonnet |
@@ -59,7 +59,7 @@ Plan usage is not billed per token, but the same ratios drive how fast the usage
 - A subagent gets the task, the paths it needs and the output format. Nothing else, not the chat history.
 - Bulky output goes to `_scratch/`. The orchestrator reads the summary, opens the file only if it must.
 - Delegate only when the work is mechanical **and** either bulky (would drag several pages into the main thread) or parallel. Each subagent starts cold and re-reads its own setup, so a two-line lookup is cheaper inline.
-- Max 2 subagents in parallel. No nesting.
+- Max 3 subagents in parallel. No nesting.
 - A subagent's first request cannot read the parent's cache and it re-loads CLAUDE.md, so a brief under ~10 lines beats a long one.
 - Skills must not carry a `model:` field (it forces a model switch = cache miss). Pin models in agent files only.
 - /clear between tasks (free). /compact only to continue the same task, at a natural break, with a focus line; /rewind to abandon a path.
